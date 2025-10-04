@@ -1,0 +1,6 @@
+aiohttp==3.9.5
+confluent-kafka==2.5.3
+quixstreams==2.11.0
+orjson==3.10.7
+streamlit==1.37.1
+pandas==2.2.2

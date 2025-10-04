@@ -1,0 +1,22 @@
+services:
+  redpanda:
+    image: redpandadata/redpanda:latest
+    command: >
+      redpanda start --overprovisioned --smp 1 --memory 1G --reserve-memory 0M
+      --node-id 0 --check=false
+      --kafka-addr INTERNAL://0.0.0.0:9092,EXTERNAL://0.0.0.0:19092
+      --advertise-kafka-addr INTERNAL://redpanda:9092,EXTERNAL://localhost:19092
+    ports:
+      - "9092:9092"     # cho các container khác (internal)
+      - "19092:19092"   # cho host Windows (external)
+
+  console:
+    image: redpandadata/console:latest
+    environment:
+      CONFIG_FILEPATH: /console/config.yml
+    volumes:
+      - ./console-config.yml:/console/config.yml:ro
+    ports:
+      - "8080:8080"
+    depends_on:
+      - redpanda
